@@ -1,35 +1,48 @@
 # Private Agent
 
-本地 AI 助手，支持飞书机器人、本地知识库与长期记忆。
+**Your personal digital vault and AI assistant.** Store sensitive information such as accounts, passwords, and notes in encrypted form on your computer. Run open source language models locally to reduce reliance on third party AI platforms and avoid cloud model token charges.
 
-## 下载
+Private Agent brings knowledge scattered across documents, conversations, and AI tools into a growing personal knowledge and memory system. Connect a messaging app to search your local documents and recall past memories through chat. Over time, your assistant learns your habits and preferences.
 
-前往 [Releases](https://github.com/william8250/private_agent_releases/releases) 下载安装包。
+## Highlights
 
-| 平台 | 文件 | 状态 |
+- **Local AI:** Run model inference on your computer with Ollama.
+- **Personal knowledge base:** Import PDF, Word, and Markdown documents to find information quickly.
+- **Long-term memory:** Retain important information and import memories from other AI tools.
+- **Feishu integration:** Use your assistant directly in your everyday work chats.
+- **File vault:** Store files in encrypted form and optionally sync them to Tencent Cloud COS.
+- **Desktop client:** Configure the local environment and manage the service from a graphical interface.
+
+Private Agent is designed for individuals and teams who want to spend less time searching for scattered information or repeatedly explaining context to AI.
+
+## Downloads
+
+Download installers from [Releases](https://github.com/william8250/private_agent_releases/releases).
+
+| Platform | Installer | Status |
 | --- | --- | --- |
-| macOS（Apple Silicon） | Private-Agent-macOS.dmg | 待发布 |
-| Windows | Private-Agent-Windows-Setup.exe | 暂未提供 |
+| macOS (Apple Silicon) | Private-Agent-macOS.dmg | Pending release |
+| Windows | Private-Agent-Windows-Setup.exe | Not yet available |
 
-## macOS 安装与使用
+## macOS Installation and Setup
 
-1. 下载 DMG，打开后将 Private Agent 拖到“应用程序”。
-2. 打开客户端。按本地环境页面提示准备 Homebrew 和 Ollama，下载聊天模型与向量模型。首次准备需要联网和足够的磁盘空间。
-3. 在[飞书开放平台](https://open.feishu.cn/app)创建企业自建应用，启用机器人，配置消息权限和长连接事件，完成企业审批与发布。
-4. 在客户端“飞书接入”填写 App ID、App Secret 和数据库主密码。请妥善保管主密码。
-5. 打开“运行控制台”，启动机器人。在飞书私聊机器人或在群里 @机器人。
+1. Download and open the DMG, then drag Private Agent into Applications.
+2. Open the client and follow the local environment setup prompts for Homebrew and Ollama. Download the chat and embedding models. Initial setup requires an internet connection and sufficient disk space.
+3. Create an internal app in the [Feishu Developer Console](https://open.feishu.cn/app). Enable the bot, configure message permissions and long connection events, and complete your organization’s approval and publishing process.
+4. In the client’s Feishu settings, enter the App ID, App Secret, and database master password. Keep the master password safe.
+5. Open the service console and start the bot. You can then message it directly or mention it in a group chat.
 
-## 资料与记忆
+## Documents and Memory
 
-- 在“资料导入”选择文档或文件夹加入知识库，也可将文件单独归档到文件保险箱。
-- 在“记忆迁移”选择支持的导出文件，查看脱敏预览并确认每条记忆的处理方式。
-- 在“云端存储”配置 COS，可同步文件保险箱中的密文；不会备份知识库数据库。
-- 导入资料或记忆前，请先停止机器人。
+- Use **Document Import** to add documents or folders to the knowledge base, or archive files separately in the file vault.
+- Use **Memory Migration** to select a supported export, review the redacted preview, and choose how to handle each memory.
+- Use **Cloud Storage** to configure COS for encrypted vault files. This does not back up the knowledge base database.
+- Stop the bot before importing documents or memories.
 
-## 数据与运行环境
+## Data and Runtime
 
-模型推理在本机 Ollama 执行。飞书消息经飞书平台传输；启用 COS 后，文件密文可同步到配置的存储桶。macOS 本地数据位于 `~/Library/Application Support/PrivateAgent/`。
+Model inference runs locally through Ollama. Feishu messages travel through the Feishu platform. If COS is enabled, encrypted files can be synced to the configured bucket. macOS local data is stored in `~/Library/Application Support/PrivateAgent/`.
 
-## 反馈
+## Feedback
 
-请通过 [Issues](https://github.com/william8250/private_agent_releases/issues) 反馈问题，请勿附带凭证、数据库或个人文档。
+Report issues via [GitHub Issues](https://github.com/william8250/private_agent_releases/issues). Please do not attach credentials, databases, or personal documents.
